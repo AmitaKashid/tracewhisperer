@@ -1,0 +1,5 @@
+{"run_id":"demo-hallucination-003","seq":1,"event_type":"prompt","component":"gateway","text":"User asked for help about medical coding validation.","payload":{"prompt_version":"v3"}}
+{"run_id":"demo-hallucination-003","seq":2,"event_type":"retrieval_query","component":"retriever","text":"hybrid search query for medical coding validation","payload":{"query":"medical coding validation","num_results":4}}
+{"run_id":"demo-hallucination-003","seq":3,"event_type":"retrieval_chunk","component":"retriever","text":"Retrieved guideline chunk only covering validation rule A and rule B.","payload":{"score":0.77,"document_id":"guideline-A-B"}}
+{"run_id":"demo-hallucination-003","seq":4,"event_type":"model_output","component":"generator","text":"The model claimed rule C is mandatory, but rule C is not present in retrieved evidence.","payload":{"unsupported_claim":"rule C is mandatory"}}
+{"run_id":"demo-hallucination-003","seq":5,"event_type":"evaluation","component":"llm_judge","text":"Groundedness failed: answer contains unsupported claim about rule C.","payload":{"groundedness":"low","score":2}}

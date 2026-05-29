@@ -1,0 +1,59 @@
+[project]
+name = "tracewhisperer"
+version = "0.1.0"
+description = "Conversational assistant for debugging LLM pipeline trace logs"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [{name = "TraceWhisperer Contributors"}]
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.30",
+  "pydantic>=2.7",
+  "pydantic-settings>=2.4",
+  "python-multipart>=0.0.9",
+  "httpx>=0.27",
+  "numpy>=1.26",
+  "openai>=1.40",
+  "anthropic>=0.34",
+  "langgraph>=0.2.0",
+  "langchain-core>=0.2.0",
+  "qdrant-client[fastembed]>=1.10.0",
+  "streamlit>=1.37",
+  "rich>=13.7",
+  "tenacity>=8.4"
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.2",
+  "pytest-asyncio>=0.23",
+  "ruff>=0.6",
+  "mypy>=1.11",
+  "coverage>=7.6"
+]
+
+[project.scripts]
+tracewhisperer = "tracewhisperer.cli:main"
+tracewhisperer-api = "tracewhisperer.api.main:run"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "C4", "SIM"]
+ignore = ["B008"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unused_ignores = true
+plugins = []
+exclude = ["tests"]
